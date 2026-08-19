@@ -15,18 +15,14 @@ let darwinPlatforms: [Platform] = [
 var swiftSettings: [SwiftSetting] = [
     .define("SQLITE_ENABLE_FTS5"),
     .define("SQLITE_ENABLE_SNAPSHOT"),
+    .define("SQLITE_ENABLE_PREUPDATE_HOOK"),
     // Not all Linux distributions have support for WAL snapshots.
     .define("SQLITE_DISABLE_SNAPSHOT", .when(platforms: [.linux])),
 ]
-var cSettings: [CSetting] = []
+var cSettings: [CSetting] = [
+    .define("GRDB_SQLITE_ENABLE_PREUPDATE_HOOK"),
+]
 var dependencies: [PackageDescription.Package.Dependency] = []
-
-// Don't rely on those environment variables. They are ONLY testing conveniences:
-// $ SQLITE_ENABLE_PREUPDATE_HOOK=1 make test_SPM
-if ProcessInfo.processInfo.environment["SQLITE_ENABLE_PREUPDATE_HOOK"] == "1" {
-    swiftSettings.append(.define("SQLITE_ENABLE_PREUPDATE_HOOK"))
-    cSettings.append(.define("GRDB_SQLITE_ENABLE_PREUPDATE_HOOK"))
-}
 
 // The SPI_BUILDER environment variable enables documentation building
 // on <https://swiftpackageindex.com/groue/GRDB.swift>. See
@@ -47,8 +43,8 @@ if ProcessInfo.processInfo.environment["SPI_BUILDER"] == "1" {
 dependencies
     .append(
         .package(
-            url: "https://github.com/skiptools/swift-sqlcipher", branch: "sqlite-traits"
-            //path: "../../skiptools/swift-sqlcipher",
+            url: "https://github.com/skiptools/swift-sqlcipher",
+            revision: "58193dbad7c9965072d47fadf1e61680c242eb2a"
         )
     )
 swiftSettings.append(.define("SQLCipher"))
