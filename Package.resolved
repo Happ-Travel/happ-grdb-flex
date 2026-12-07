@@ -1,0 +1,14 @@
+{
+  "originHash" : "37ff49323ad59c3fa3b4bfad413ab59afbdfa994b86af20fa9e9ccee0eeaa021",
+  "pins" : [
+    {
+      "identity" : "swift-sqlcipher",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/skiptools/swift-sqlcipher",
+      "state" : {
+        "revision" : "58193dbad7c9965072d47fadf1e61680c242eb2a"
+      }
+    }
+  ],
+  "version" : 3
+}
