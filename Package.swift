@@ -44,7 +44,7 @@ dependencies
     .append(
         .package(
             url: "https://github.com/skiptools/swift-sqlcipher",
-            revision: "58193dbad7c9965072d47fadf1e61680c242eb2a"
+            revision: "882c3d63a2677ccada1e841e7f15ecc6222a6b79"
         )
     )
 swiftSettings.append(.define("SQLCipher"))
